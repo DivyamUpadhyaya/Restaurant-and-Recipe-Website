@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FoodieHub | Home</title>
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: #fafafa;
+        color: #333;
+      }
+
+      header {
+        background: #ff5722;
+        color: #fff;
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+      }
+
+      nav a {
+        margin-left: 20px;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: #ffd1c2;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 40px 20px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        margin-bottom: 60px;
+      }
+
+      .hero .title {
+        font-size: 36px;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      .btn {
+        padding: 10px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .btn-primary {
+        background: #ff5722;
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: #e64a19;
+      }
+
+      .btn-secondary {
+        background: #fff;
+        border: 2px solid #ff5722;
+        color: #ff5722;
+      }
+
+      .btn-secondary:hover {
+        background: #ff5722;
+        color: #fff;
+      }
+
+      .featured {
+        text-align: center;
+      }
+
+      .featured h2 {
+        font-size: 28px;
+        margin-bottom: 30px;
+        color: #ff5722;
+      }
+
+      .recipe-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .recipe-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .recipe-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .recipe-card img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+
+      .recipe-card h3 {
+        margin: 10px 0 8px;
+        color: #333;
+      }
+
+      .recipe-card p {
+        font-size: 14px;
+        color: #555;
+      }
+
+      footer {
+        text-align: center;
+        padding: 15px;
+        background: #333;
+        color: #fff;
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1><i class="bi bi-egg-fried"></i> FoodieHub</h1>
+      <nav>
+        <a href="menu.html"><i class="bi bi-journal-text"></i> Menu</a>
+        <a href="recipes.html"><i class="bi bi-book-half"></i> Recipes</a>
+        <a href="gallery.html"><i class="bi bi-images"></i> Gallery</a>
+        <a href="pricing.html"><i class="bi bi-cash-coin"></i> Pricing</a>
+        <a href="feedback.html"><i class="bi bi-chat-dots"></i> Feedback</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <section class="hero">
+        <div>
+          <div class="title">Discover Delicious Food <br />& Share Recipes</div>
+          <p>
+            Explore our digital restaurant menu, browse community recipes, and
+            tell us what you think!
+          </p>
+          <div style="margin-top: 20px">
+            <a class="btn btn-primary" href="menu.html"
+              ><i class="bi bi-list-ul"></i> View Menu</a
+            >
+            <a
+              class="btn btn-secondary"
+              href="recipes.html"
+              style="margin-left: 10px"
+              ><i class="bi bi-journal-richtext"></i> Browse Recipes</a
+            >
+          </div>
+        </div>
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1200"
+            alt="Food"
+            style="
+              width: 100%;
+              border-radius: 16px;
+              box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            "
+          />
+        </div>
+      </section>
+
+      <section class="featured">
+        <h2><i class="bi bi-star-fill"></i> Featured Recipes</h2>
+        <div class="recipe-list">
+          <div class="recipe-card">
+            <img src="/images/pasta.jpg" alt="Pasta" />
+            <h3><i class="bi bi-egg-fried"></i> Italian Pasta</h3>
+            <p>
+              <i class="bi bi-emoji-smile"></i> A classic recipe with rich
+              tomato sauce.
+            </p>
+          </div>
+          <div class="recipe-card">
+            <img src="/images/pizza.jpg" alt="Pizza" />
+            <h3><i class="bi bi-pie-chart-fill"></i> Cheesy Pizza</h3>
+            <p>
+              <i class="bi bi-fire"></i> Hot and fresh, straight from our oven.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>
+        © 2025 FoodieHub | Crafted with
+        <i class="bi bi-heart-fill" style="color: red"></i>
+      </p>
+    </footer>
+  </body>
+</html>

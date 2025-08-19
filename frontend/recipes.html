@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodieHub | Recipes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f9f9f9;
+    }
+    header {
+      background: #ff7043;
+      padding: 15px;
+      text-align: center;
+      color: #fff;
+    }
+    nav a {
+      margin: 0 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+      margin-top: 0;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #ff7043;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #e66035;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .recipe-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .recipe-card:hover {
+      transform: scale(1.03);
+    }
+    .recipe-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .recipe-content {
+      padding: 15px;
+    }
+    .recipe-content h3 {
+      margin: 0 0 8px;
+    }
+    .ingredients {
+      font-size: 14px;
+      color: #444;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #ff7043;
+      color: #fff;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Community Recipes</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="feedback.html">Feedback</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Submit a Recipe</h2>
+    <form id="recipeForm">
+      <input name="title" placeholder="Recipe title" required>
+      <textarea name="description" placeholder="Short description"></textarea>
+      <input name="ingredients" placeholder="Ingredients (comma-separated)">
+      <textarea name="instructions" placeholder="Instructions" required></textarea>
+      <input name="imageUrl" placeholder="Image URL (optional)">
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <h2 style="margin: 16px 0;">Latest Recipes</h2>
+  <div class="grid" id="recipeGrid"></div>
+</div>
+
+<footer>© 2025 FoodieHub</footer>
+
+<script>
+  const form = document.getElementById("recipeForm");
+  const recipeGrid = document.getElementById("recipeGrid");
+
+  function loadRecipes() {
+    const recipes = JSON.parse(localStorage.getItem("recipes")) || [];
+    recipeGrid.innerHTML = "";
+    recipes.forEach((recipe, index) => {
+      const card = document.createElement("div");
+      card.className = "recipe-card";
+      card.innerHTML = `
+        <img src="${recipe.imageUrl || "https://via.placeholder.com/300x180?text=No+Image"}" alt="Recipe Image">
+        <div class="recipe-content">
+          <h3>${recipe.title}</h3>
+          <p>${recipe.description || ""}</p>
+          <p class="ingredients"><strong>Ingredients:</strong> ${recipe.ingredients || "N/A"}</p>
+          <p><strong>Instructions:</strong> ${recipe.instructions}</p>
+        </div>
+      `;
+      recipeGrid.appendChild(card);
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const newRecipe = {
+      title: data.get("title"),
+      description: data.get("description"),
+      ingredients: data.get("ingredients"),
+      instructions: data.get("instructions"),
+      imageUrl: data.get("imageUrl")
+    };
+    const recipes = JSON.parse
